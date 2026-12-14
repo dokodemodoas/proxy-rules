@@ -1,9 +1,0 @@
-#!name=动卡空间开屏广告拦截
-#!desc=按开屏广告图片尺寸（默认 750×1330 范围）拦截动卡空间开屏广告
-#!category=去广告
-
-[Script]
-dongkakongjian-adblock = type=http-response,pattern=(?i)^https?://ump\.szcdn\.creditcard\.ecitic\.com/ump/img/.+,requires-body=true,binary-body-mode=true,max-size=5242880,script-path=https://raw.githubusercontent.com/dokodemodoas/proxy-rules/main/scripts/dongkakongjian.js
-
-[MITM]
-hostname = %APPEND% ump.szcdn.creditcard.ecitic.com

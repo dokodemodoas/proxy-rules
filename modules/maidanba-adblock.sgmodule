@@ -1,9 +1,0 @@
-#!name=买单吧开屏广告拦截
-#!desc=按开屏广告图片尺寸（默认 1242×2688 范围）拦截交通银行买单吧开屏广告
-#!category=去广告
-
-[Script]
-maidanba-adblock = type=http-response,pattern=(?i)^https?://creditcard\.bankcomm\.(?:cn|com)/tofimg/bucket-pj-btss-tfcn-dmz/OSS-F/.+,requires-body=true,binary-body-mode=true,max-size=5242880,script-path=https://raw.githubusercontent.com/dokodemodoas/proxy-rules/main/scripts/maidanba.js
-
-[MITM]
-hostname = %APPEND% creditcardapp.bankcomm.cn, creditcardapp.bankcomm.com, creditcard.bankcomm.cn, creditcard.bankcomm.com

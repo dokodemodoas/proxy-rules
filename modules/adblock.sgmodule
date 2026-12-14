@@ -1,0 +1,34 @@
+#!name=自用去广告合集
+#!desc=包含云快充、星驿付、星驿秘书、动卡空间、买单吧、虎扑、卡牛信用管家去广告规则
+#!category=去广告
+
+[Rule]
+# 虎扑（避免被其他去广告规则 REJECT 导致开屏白屏干等）
+DOMAIN-SUFFIX,goblin.hupu.com,DIRECT
+# 卡牛信用管家开屏广告
+DOMAIN,tg.feidee.com,REJECT
+
+[URL Rewrite]
+# 云快充充电小程序广告接口
+^https://api\.ychxing\.com/dsp/advertising/ _ reject
+
+[Map Local]
+# 虎扑开屏/广告接口本地 mock 空广告
+^https?://goblin\.hupu\.com/\d+/[\d.]+/interfaceAd/getOther data-type=base64 data="eyJhZF9jb2RlIjotNDEsInNob3dfdHlwZSI6MCwiYWRzIjpbXX0=" header="Content-Type: application/json; charset=utf-8" status-code=200
+
+[Script]
+# 云快充充电小程序
+ykc-adblock = type=http-response,pattern=^https://hanguw\.ykccn\.com/api/guz/app/(?:index/(?:listAds|listQuickEntries|queryEnterpriseWeChatConfig)|marketing/(?:activity/guide|user-growth-task/detail|marketing-card/common/query)|common/view/fetchPageComponent|premium-service/tab-bar|user/center),requires-body=true,script-path=https://raw.githubusercontent.com/dokodemodoas/proxy-rules/main/scripts/ykc.js
+# 星驿付
+xingyifu-adblock = type=http-request,pattern=^https://(?:gtqt\.postar\.cn/gtqt-mht-api/appAdvertApi/(?:openAppAdvert|homePageAdvert)|ac1\.dcloud\.net\.cn/app/acs)(?:\?.*)?,script-path=https://raw.githubusercontent.com/dokodemodoas/proxy-rules/main/scripts/xingyifu.js
+# 星驿秘书
+xingyimishu-adblock = type=http-request,pattern=^https://(?:gtqt\.postar\.cn/gtqt-mms-service/appAdvertApi/openAppAdvert|(?:gtqt\.postar\.cn|gtqtpostar\.gtxygroup\.com)/gtqt-mms-service/popover/unifyPopup)(?:\?|$),script-path=https://raw.githubusercontent.com/dokodemodoas/proxy-rules/main/scripts/xingyimishu.js
+# 动卡空间开屏广告（默认 750×1330 范围）
+dongkakongjian-adblock = type=http-response,pattern=(?i)^https?://ump\.szcdn\.creditcard\.ecitic\.com/ump/img/.+,requires-body=true,binary-body-mode=true,max-size=5242880,script-path=https://raw.githubusercontent.com/dokodemodoas/proxy-rules/main/scripts/dongkakongjian.js
+# 买单吧开屏广告（默认 1242×2688 范围）
+maidanba-adblock = type=http-response,pattern=(?i)^https?://creditcard\.bankcomm\.(?:cn|com)/tofimg/bucket-pj-btss-tfcn-dmz/OSS-F/.+,requires-body=true,binary-body-mode=true,max-size=5242880,script-path=https://raw.githubusercontent.com/dokodemodoas/proxy-rules/main/scripts/maidanba.js
+# 卡牛信用管家
+cardniu-adblock = type=http-response,pattern=^https://api\.cardniu\.com/cardniu-operation-ws/api/(?:home-card/query-loan-card|tutorial/queryTutorials|terminal/resource)(?:\?|$),requires-body=true,script-path=https://raw.githubusercontent.com/dokodemodoas/proxy-rules/main/scripts/cardniu.js
+
+[MITM]
+hostname = %APPEND% api.ychxing.com, hanguw.ykccn.com, gtqt.postar.cn, ac1.dcloud.net.cn, gtqtpostar.gtxygroup.com, ump.szcdn.creditcard.ecitic.com, creditcardapp.bankcomm.cn, creditcardapp.bankcomm.com, creditcard.bankcomm.cn, creditcard.bankcomm.com, goblin.hupu.com, api.cardniu.com
