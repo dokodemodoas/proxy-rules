@@ -1,0 +1,12 @@
+#!name=卡牛信用管家广告净化
+#!desc=去开屏广告、首页贷款广告、“新手教程”以及底部“借钱”和“日历”入口
+#!category=去广告
+
+[Rule]
+DOMAIN,tg.feidee.com,REJECT
+
+[Script]
+cardniu-adblock = type=http-response,pattern=^https://api\.cardniu\.com/cardniu-operation-ws/api/(?:home-card/query-loan-card|tutorial/queryTutorials|terminal/resource)(?:\?|$),requires-body=true,script-path=https://raw.githubusercontent.com/dokodemodoas/proxy-rules/main/scripts/cardniu.js
+
+[MITM]
+hostname = %APPEND% api.cardniu.com

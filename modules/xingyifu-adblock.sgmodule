@@ -1,0 +1,9 @@
+#!name=星驿付去广告
+#!desc=拦截星驿付开屏广告、首页横幅/弹窗/悬浮/我的页面推广及原生广告服务
+#!category=去广告
+
+[Script]
+xingyifu-adblock = type=http-request,pattern=^https://(?:gtqt\.postar\.cn/gtqt-mht-api/appAdvertApi/(?:openAppAdvert|homePageAdvert)|ac1\.dcloud\.net\.cn/app/acs)(?:\?.*)?,script-path=https://raw.githubusercontent.com/dokodemodoas/proxy-rules/main/scripts/xingyifu.js
+
+[MITM]
+hostname = %APPEND% gtqt.postar.cn, ac1.dcloud.net.cn

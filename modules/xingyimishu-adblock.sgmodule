@@ -1,0 +1,9 @@
+#!name=星驿秘书去广告
+#!desc=拦截星驿秘书开屏广告、系统公告及弹窗
+#!category=去广告
+
+[Script]
+xingyimishu-adblock = type=http-request,pattern=^https://(?:gtqt\.postar\.cn/gtqt-mms-service/appAdvertApi/openAppAdvert|(?:gtqt\.postar\.cn|gtqtpostar\.gtxygroup\.com)/gtqt-mms-service/popover/unifyPopup)(?:\?|$),script-path=https://raw.githubusercontent.com/dokodemodoas/proxy-rules/main/scripts/xingyimishu.js
+
+[MITM]
+hostname = %APPEND% gtqt.postar.cn, gtqtpostar.gtxygroup.com
